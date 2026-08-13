@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Bikin Konten Keren Pake AI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .slide {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px) scale(0.98);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a855f7;
+            border-radius: 9999px;
+        }
+        .glow-purple {
+            box-shadow: 0 0 35px -5px rgba(168, 85, 247, 0.3);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 h-screen flex flex-col justify-between overflow-hidden relative selection:bg-purple-500 selection:text-white">
+
+    <!-- Background Glows -->
+    <div class="absolute top-[-10%] left-[-10%] w-[450px] h-[450px] bg-purple-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute top-[40%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[160px] pointer-events-none"></div>
+
+    <!-- Top Progress Bar -->
+    <div class="w-full bg-slate-900/80 h-1.5 z-50">
+        <div id="progress-bar" class="bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-400 h-full w-0 transition-all duration-300"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="w-full px-6 md:px-10 py-4 border-b border-slate-800/80 flex justify-between items-center bg-slate-950/70 backdrop-blur-md z-40">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
+                <i class="fa-solid fa-sparkles text-white text-sm"></i>
+            </div>
+            <div>
+                <h1 class="text-xs md:text-sm font-bold tracking-wider uppercase bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
+                    Bab 1: Bikin Konten Digital Pake AI
+                </h1>
+                <p class="text-[11px] text-slate-400 hidden sm:block">Duet Maut Kreator Remaja & Kecerdasan Buatan</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <!-- Tombol Toggle Fullscreen -->
+            <button id="fullscreenBtn" onclick="toggleFullscreen()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold transition flex items-center gap-2" title="Layar Penuh (Tekan F)">
+                <i class="fa-solid fa-expand text-purple-400" id="fullscreenIcon"></i>
+                <span class="hidden sm:inline">Layar Penuh</span>
+            </button>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800/80 border border-slate-700 text-slate-300" id="slide-counter">
+                1 / 10
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Slide Viewport -->
+    <main class="flex-1 relative flex items-center justify-center p-4 md:p-8 z-30 overflow-y-auto">
+
+        <!-- SLIDE 1: COVER -->
+        <section class="slide active flex-col items-center justify-center text-center max-w-4xl mx-auto space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-purple-500/10 text-purple-300 border border-purple-500/30 animate-pulse">
+                <i class="fa-solid fa-rocket"></i> Panduan Konten Kekinian Remaja
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                Bab 1: Bikin Konten Digital Keren Hasil <span class="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">Duet Manusia & AI</span>
+            </h1>
+            <p class="text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                Nggak usah pusing kehabisan ide! Yuk pelajari cara gabungin ide kreatif kamu sama kecepatan AI buat bikin video, gambar, dan tulisan yang viral dan estetik!
+            </p>
+            <div class="pt-4 flex flex-wrap gap-4 justify-center">
+                <button onclick="changeSlide(1)" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm transition-all shadow-lg shadow-purple-500/30 flex items-center gap-2">
+                    Gas Mulai Belajar! <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button onclick="toggleFullscreen()" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-expand text-purple-400"></i> Mode Presentasi (F)
+                </button>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: KONSEP UTAMA -->
+        <section class="slide flex-col justify-center max-w-5xl mx-auto w-full space-y-6">
+            <div class="text-center md:text-left space-y-2">
+                <span class="px-3 py-1 rounded-md text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">A. Kolaborasi Manusia & AI</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Main Tim: Kamu Bossnya, AI Asistennya!</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-purple-500/30 glow-purple flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-user-ninja"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Peran Kamu (Manusia)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Kamu yang pegang kendali! Kamu yang punya rasa, gaya (*vibe*), cerita seru, dan penentu apakah kontennya sudah bagus dan nggak melanggar aturan.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-xs text-purple-300 font-semibold">
+                        <i class="fa-solid fa-crown mr-1"></i> Otak Utama & Penentu Keputusan
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-cyan-500/30 glow-cyan flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Peran AI (Si Kecerdasan Buatan)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            AI itu kayak asisten super cepat. Dia bantu kamu nyari ide, bikin draf tulisan, bikin gambar otomatis, sampai benerin edit-editan yang ribet.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-xs text-cyan-300 font-semibold">
+                        <i class="fa-solid fa-bolt mr-1"></i> Asisten Penghemat Waktu
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: MANFAAT KOLABORASI -->
+        <section class="slide flex-col justify-center max-w-5xl mx-auto w-full space-y-6">
+            <div class="space-y-1">
+                <span class="text-xs font-bold text-purple-400 uppercase tracking-widest">Poin 1</span>
+                <h2 class="text-3xl font-extrabold text-white">1. Kenapa Bikin Konten Pake AI Itu Seru?</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-purple-500/50 transition">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-1">Kerja Nyaris Kilat</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Bikin skrip video atau rangkuman nggak pake lama, tinggal *klik* langsung kelar!</p>
+                </div>
+                <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-purple-500/50 transition">
+                    <div class="w-10 h-10 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-1">Banjir Ide Baru</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Lagi buntu? AI bisa ngasih 10 ide judul TikTok atau *caption* Instagram instan.</p>
+                </div>
+                <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-purple-500/50 transition">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="font-bold text-cyan-300 font-bold text-base mb-1">Bisa Diatur Sesuai Selera</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Gaya bahasanya bisa diubah: mau santai, formal, atau kocak tinggal suruh AI-nya.</p>
+                </div>
+                <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-purple-500/50 transition">
+                    <div class="w-10 h-10 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-1">Rajin Upload Konten</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Nggak ada cerita malas *posting* karena proses bikinnya jadi jauh lebih gampang.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: TANTANGAN DAN SOLUSI -->
+        <section class="slide flex-col justify-center max-w-5xl mx-auto w-full space-y-5">
+            <div class="space-y-1">
+                <span class="text-xs font-bold text-pink-400 uppercase tracking-widest">Poin 2</span>
+                <h2 class="text-3xl font-extrabold text-white">2. Masalah yang Sering Muncul & Cara Mengatasinya</h2>
+            </div>
+            <div class="space-y-3">
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 rounded-lg bg-rose-500/20 text-rose-400 text-sm"><i class="fa-solid fa-face-meh"></i></span>
+                        <div>
+                            <h3 class="font-bold text-white text-sm">Konten Kelihatan "Garing" & Pasaran</h3>
+                            <p class="text-xs text-slate-400">Kalau cuma *copy-paste* mentah dari AI, hasilnya kaku dan nggak ada jiwanya.</p>
+                        </div>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Solusi: Edit & Tambahin Gaya Bahasa Kamu
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 rounded-lg bg-amber-500/20 text-amber-400 text-sm"><i class="fa-solid fa-ghost"></i></span>
+                        <div>
+                            <h3 class="font-bold text-white text-sm">AI Suka "Halusinasi" (Ngarang Info)</h3>
+                            <p class="text-xs text-slate-400">Kadang AI ngasih data atau fakta yang salah/nggak akurat.</p>
+                        </div>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i> Solusi: Wajib *Fact-Check* Sebelum Post
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 rounded-lg bg-purple-500/20 text-purple-400 text-sm"><i class="fa-solid fa-copyright"></i></span>
+                        <div>
+                            <h3 class="font-bold text-white text-sm">Masalah Hak Cipta & Etika</h3>
+                            <p class="text-xs text-slate-400">Nggak jujur ngakuin karya AI atau asal comot tanpa izin.</p>
+                        </div>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+                        <i class="fa-solid fa-shield-halved mr-1"></i> Solusi: Jujur & Tetap Utamakan Karya Asli
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: ALUR KERJA (WORKFLOW) -->
+        <section class="slide flex-col justify-center max-w-5xl mx-auto w-full space-y-6">
+            <div class="space-y-1">
+                <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest">Poin 3</span>
+                <h2 class="text-3xl font-extrabold text-white">3. Langkah Bikin Konten Duet Maut (Alur Kerja)</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="p-5 rounded-xl bg-slate-900/80 border border-purple-500/20 relative">
+                    <span class="text-3xl font-extrabold text-purple-500/30 absolute top-3 right-4">01</span>
+                    <i class="fa-solid fa-lightbulb text-purple-400 text-2xl mb-3"></i>
+                    <h3 class="font-bold text-white text-base mb-1">Cari Ide awal</h3>
+                    <p class="text-xs text-slate-400">Tentukan topik yang mau dibahas, misal: "Tips Belajar Seru".</p>
+                </div>
+                <div class="p-5 rounded-xl bg-slate-900/80 border border-pink-500/20 relative">
+                    <span class="text-3xl font-extrabold text-pink-500/30 absolute top-3 right-4">02</span>
+                    <i class="fa-solid fa-terminal text-pink-400 text-2xl mb-3"></i>
+                    <h3 class="font-bold text-white text-base mb-1">Kasih Perintah (Prompt)</h3>
+                    <p class="text-xs text-slate-400">Minta AI buatkan draf skrip atau gambaran konsep visualnya.</p>
+                </div>
+                <div class="p-5 rounded-xl bg-slate-900/80 border border-cyan-500/20 relative">
+                    <span class="text-3xl font-extrabold text-cyan-500/30 absolute top-3 right-4">03</span>
+                    <i class="fa-solid fa-pen-nib text-cyan-400 text-2xl mb-3"></i>
+                    <h3 class="font-bold text-white text-base mb-1">Poles & Edit</h3>
+                    <p class="text-xs text-slate-400">Ubah gaya bahasanya biar makin *relate* sama gaya anak muda.</p>
+                </div>
+                <div class="p-5 rounded-xl bg-slate-900/80 border border-emerald-500/20 relative">
+                    <span class="text-3xl font-extrabold text-emerald-500/30 absolute top-3 right-4">04</span>
+                    <i class="fa-solid fa-share-nodes text-emerald-400 text-2xl mb-3"></i>
+                    <h3 class="font-bold text-white text-base mb-1">Publikasikan!</h3>
+                    <p class="text-xs text-slate-400">Cek terakhir kali, lalu unggah konten kerenmu ke medsos!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: RAGAM JENIS AI -->
+        <section class="slide flex-col justify-center max-w-5xl mx-auto w-full space-y-6">
+            <div class="space-y-1">
+                <span class="text-xs font-bold text-purple-400 uppercase tracking-widest">Poin 4</span>
+                <h2 class="text-3xl font-extrabold text-white">4. Amunisi AI yang Bisa Kamu Pake</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-purple-500/40 transition">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">AI Teks (Penulis Skrip)</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">Bantu bikin *caption*, skrip video, outline presentasi, sampai ide narasi.</p>
+                    <span class="text-[11px] px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-300 font-mono">ChatGPT, Gemini, Claude</span>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-pink-500/40 transition">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">AI Visual (Pembuat Gambar)</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">Bikin ilustrasi estetik, gambar 3D, atau *thumbnail* postingan dari teks.</p>
+                    <span class="text-[11px] px-2.5 py-1 rounded-md bg-pink-500/10 text-pink-300 font-mono">Midjourney, Bing Image Creator, Canva AI</span>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">AI Video & Suara</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">Bikin pengisi suara (*voiceover*), animasi bergerak, hingga auto-subtitle.</p>
+                    <span class="text-[11px] px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-300 font-mono">CapCut AI, ElevenLabs, Runway</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: TRIK BIKIN PROMPT -->
+        <section class="slide flex-col justify-center max-w-5xl mx-auto w-full space-y-6">
+            <div class="space-y-1">
+                <span class="text-xs font-bold text-pink-400 uppercase tracking-widest">Poin 5</span>
+                <h2 class="text-3xl font-extrabold text-white">5. Rahasia Bikin Perintah (Prompt) Anti-Gagal</h2>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-900/90 border border-pink-500/30 space-y-4">
+                <div class="flex items-center gap-2 text-pink-400 font-bold text-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Formula Prompt Super Lengkap:
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+                    <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                        <span class="text-xs text-slate-400 block mb-1">1. Peran</span>
+                        <span class="font-bold text-purple-400 text-sm">"Bertindaklah sebagai..."</span>
+                    </div>
+                    <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                        <span class="text-xs text-slate-400 block mb-1">2. Tugas</span>
+                        <span class="font-bold text-pink-400 text-sm">"Buatkan skrip video..."</span>
+                    </div>
+                    <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                        <span class="text-xs text-slate-400 block mb-1">3. Target</span>
+                        <span class="font-bold text-cyan-400 text-sm">"Untuk audiens remaja..."</span>
+                    </div>
+                    <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                        <span class="text-xs text-slate-400 block mb-1">4. Gaya/Gaya</span>
+                        <span class="font-bold text-emerald-400 text-sm">"Dengan gaya santai..."</span>
+                    </div>
+                </div>
+                <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800/80 text-xs text-slate-300 font-mono">
+                    <span class="text-slate-500">// Contoh Prompt:</span><br>
+                    "Bertindaklah sebagai Scriptwriter TikTok. Buatkan skrip video 30 detik tentang pentingnya minum air putih untuk pelajar SMA. Pakai bahasa gaul yang santai, kocak, dan panggil audiens dengan sebutan 'Bro/Sis'."
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: ETIKA KREATIK DIGITAL -->
+        <section class="slide flex-col justify-center max-w-5xl mx-auto w-full space-y-6">
+            <div class="space-y-1">
+                <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest">Poin 6</span>
+                <h2 class="text-3xl font-extrabold text-white">6. Etika Kreator Keren (Biar Nggak Kena Masalah)</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-5 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-3">
+                    <h3 class="font-bold text-emerald-400 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-thumbs-up"></i> Yang Boleh & Harus Dilakukan (DO)
+                    </h3>
+                    <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                        <li>Transparan kalau konten dibantu bikinnya pakai AI.</li>
+                        <li>Selalu cek kebenaran informasi sebelum di-share.</li>
+                        <li>Gunakan AI buat mengembangkan kreativitas diri sendiri.</li>
+                    </ul>
+                </div>
+                <div class="p-5 rounded-xl bg-slate-900/80 border border-rose-500/30 space-y-3">
+                    <h3 class="font-bold text-rose-400 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-thumbs-down"></i> Yang Dilarang Keras (DON'T)
+                    </h3>
+                    <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                        <li>Membikin konten berita bohong (Hoaks) atau *Deepfake* jahat.</li>
+                        <li>Ngasal Jiplak karya orang lain secara utuh.</li>
+                        <li>Menyerang, *cyberbullying*, atau nyebar kebencian via AI.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: KESIMPULAN & REFLEKSI -->
+        <section class="slide flex-col justify-center max-w-4xl mx-auto w-full space-y-6 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center mx-auto text-white text-2xl shadow-xl shadow-purple-500/20">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white">Rangkuman Bab 1</h2>
+            <p class="text-sm md:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                AI bukan pengganti kreativitasmu, tapi **alat pemacu (*booster*)** biar ide-ide keren di kepalamu bisa wujud jadi konten nyata dengan lebih cepat dan profesional!
+            </p>
+            <div class="p-4 bg-slate-900/90 rounded-xl border border-slate-800 text-xs text-purple-300 font-semibold inline-block">
+                ✨ Ingat: "Kreativitas berasal dari Manusia, Efisiensi dibantu oleh AI!"
+            </div>
+        </section>
+
+        <!-- SLIDE 10: PENUTUP / QUOTE -->
+        <section class="slide flex-col items-center justify-center text-center max-w-3xl mx-auto space-y-6">
+            <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-purple-500/20 to-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                Siap Bikin Konten Pertama Kamu?
+            </span>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white leading-tight">
+                "Masa Depan Konten Ada di Tangan Kreator yang Paham Cara Pakai AI!"
+            </h2>
+            <p class="text-slate-400 text-sm">
+                Terima Kasih & Selamat Berkreasi! Sampai Jumpa di Bab 2!
+            </p>
+            <button onclick="changeSlide(-9)" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-purple-400 font-bold text-xs transition flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i> Ulangi Dari Awal
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Navigation Footer -->
+    <footer class="w-full px-6 md:px-10 py-4 border-t border-slate-800/80 flex justify-between items-center bg-slate-950/80 backdrop-blur-md z-40">
+        <button id="prevBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-30 border border-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-2">
+            <i class="fa-solid fa-chevron-left"></i> <span class="hidden sm:inline">Sebelumnya</span>
+        </button>
+
+        <div class="flex items-center gap-2" id="dots-container">
+            <!-- Dynamic Navigation Dots via JS -->
+        </div>
+
+        <button id="nextBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-purple-500/20">
+            <span class="hidden sm:inline">Lanjut</span> <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progress-bar');
+        const slideCounter = document.getElementById('slide-counter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('dots-container');
+
+        // Render Nav Dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-purple-500 w-5' : 'bg-slate-700'}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update Progress & Counter
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progress}%`;
+            slideCounter.innerText = `${currentSlide + 1} / ${totalSlides}`;
+
+            // Update Buttons
+            prevBtn.disabled = currentSlide === 0;
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.innerHTML = '<span class="hidden sm:inline">Selesai</span> <i class="fa-solid fa-check"></i>';
+            } else {
+                nextBtn.innerHTML = '<span class="hidden sm:inline">Lanjut</span> <i class="fa-solid fa-chevron-right"></i>';
+            }
+
+            // Update Dots
+            Array.from(dotsContainer.children).forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.className = 'w-5 h-2 rounded-full bg-purple-500 transition-all duration-300';
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-slate-700 transition-all duration-300';
+                }
+            });
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            updateSlide();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlide();
+        }
+
+        // Fullscreen Toggle Functionality
+        function toggleFullscreen() {
+            const fsBtnIcon = document.getElementById('fullscreenIcon');
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().then(() => {
+                    if (fsBtnIcon) fsBtnIcon.className = 'fa-solid fa-compress text-purple-400';
+                }).catch(err => {
+                    console.error(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen().then(() => {
+                        if (fsBtnIcon) fsBtnIcon.className = 'fa-solid fa-expand text-purple-400';
+                    });
+                }
+            }
+        }
+
+        // Shortcut Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            }
+        });
+
+        // Initial setup
+        updateSlide();
+    </script>
+</body>
+</html>
